@@ -1,0 +1,5 @@
+bundle:
+  name: SLV_CUSTOMER
+
+include:
+  - resources/SLV_CUSTOMER_SRC_NAME_PIPELINE.yml
