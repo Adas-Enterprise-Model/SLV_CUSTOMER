@@ -1,0 +1,40 @@
+{
+    "dataFlowId": "SLV_CUSTOMER",
+    "dataFlowGroup": "SLV_CUSTOMER",
+    "targetFormat": "delta",
+    "targetDetails": {
+        "table": "SLV_CUSTOMER",
+        "tableProperties": {
+            "delta.enableChangeDataFeed": "true"
+        },
+        "partitionColumns": [],
+        "clusterByColumns": [
+            "Customer_ID",
+            "PPN_TS",
+            "SRCE_CDE"
+        ]
+    },
+    "flowGroups": [
+        {
+            "flowGroupId": "SLV_CUSTOMER",
+            "flows": {
+                "f_SLV_CUSTOMER_SRC_NAME": {
+                    "flowType": "append_view",
+                    "flowDetails": {
+                        "targetTable": "SLV_CUSTOMER",
+                        "sourceview": "v_STG_SRC_NAME_SLV_CUSTOMER_APPEND"
+                    },
+                    "views": {
+                        "v_STG_SRC_NAME_SLV_CUSTOMER_APPEND": {
+                            "mode": "stream",
+                            "sourceType": "sql",
+                            "sourceDetails": {
+                                "sqlPath": "SLV_CUSTOMER_SRC_NAME_TFM.sql"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}
