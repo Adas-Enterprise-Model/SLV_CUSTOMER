@@ -1,0 +1,57 @@
+{
+    "dataflowId": "SRC_NAME_SLV_CUSTOMER",
+    "dataflowGroup": "SRC_NAME_SLV_CUSTOMER",
+    "targetFormat": "delta",
+    "targetDetails": {
+        "table": "STG_SRC_NAME_SLV_CUSTOMER_APPND",
+        "tableProperties": {
+          "delta.enableChangeDataFeed": "true"        
+        },
+      "partitiontColumns": []
+    },
+    "flowGroups": [
+      {
+          "flowGroupId": "SRC_NAME_SLV_CUSTOMER",
+          "flows": {
+              "f_STG_SRC_NAME_SLV_CUSTOMER_APPND": {
+                  "flowType": "append_view",
+                  "flowDetails": {
+                      "targetTable": "STG_SRC_NAME_SLV_CUSTOMER_APPND",
+                      "sourceview": "v_STG_SRC_NAME_SLV_CUSTOMER_APPND"
+                      "column_prefix": ""
+                  },
+                  "views": {
+                      "v_STG_SRC_NAME_SLV_CUSTOMER_APPND": {
+                          "mode": "stream",
+                          "sourceType": "delta",
+                          "sourceDetails": {
+                              "database": "{src_dlt_bronze}",
+                              "table": "src_transaction",
+                              "cdfEnabled": true,
+                              "selectExp": [
+                                  customer_id
+                                  first_name
+                                  middle_name
+                                  last_name
+                                  full_name
+                                  date_of_birth
+                                  gender
+                                  email
+                                  mobile_number
+                                  nationality
+                                  customer_type
+                                  customer_status
+                                  registration_date
+                                  source_system
+                                  created_timestamp
+                                  updated_timestamp
+                              ],
+                              "whereClause": [""]
+                          }
+                      }
+                  }
+              }
+          }
+      }
+    ]
+}
