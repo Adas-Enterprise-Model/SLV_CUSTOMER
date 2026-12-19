@@ -1,0 +1,30 @@
+resources:
+  pipelines:
+    SLV_CUSTOMER_SRC_NAME_PIPELINE:
+      name: SLV_CUSTOMER_SRC_NAME_PIPELINE
+      catalog: ${var.catalog}
+      target: ${var.schema}
+      channel: CURRENT
+      serverless: true
+      libraries:
+        - notebook:
+            path: ${var.framework_source_path}/dlt_pipeline
+
+    configuration:
+      bundle.sourcePath: /Workspace/${workspace.file_path}/src
+      framework.sourcePath: /Workspace/${var.framework_source_path}
+      workspace.host: ${workspace.host}
+      bundle.target: ${bundle.target}
+      logicalEnv: ${var.logical_env}
+      pipeline.layer: ${var.layer}
+      pipeline.name: SLV_CUSTOMER_SRC_NAME_PIPELINE
+      pipeline.fileFilter: SLV_CUSTOMER/dataflowspec/SLV_CUSTOMER_SRC_NAME_main.json
+      spark.databricks.acl.needAdminPermissionToViewLogs: false
+
+  jobs:
+    SLV_CUSTOMER_SRC_NAME_SILVER_DLT_JOB:
+      name: SLV_CUSTOMER_SRC_NAME_SILVER_DLT_JOB
+      tasks:
+        - task_key: SLV_CUSTOMER_SRC_NAME_SILVER_DLT_JOB_OPERATIONAL
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.SLV_CUSTOMER_SRC_NAME_PIPELINE.id}
