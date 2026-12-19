@@ -1,0 +1,7 @@
+{
+  "scheduler_config": {
+    "SRC_NAME_SLV_CUSTOMER": {
+      "wait_for_all_sources": true
+    }
+  }
+}
