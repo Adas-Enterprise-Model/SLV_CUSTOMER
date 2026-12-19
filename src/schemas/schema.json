@@ -1,0 +1,42 @@
+{
+  "type": "struct",
+  "name": "",
+  "fields": [
+    {
+        "name": "ID",
+        "type": "string",
+        "nullable": false,
+        "metadata": {
+          "comment": "",
+          "confidentiality": "private"
+        }
+    },
+    {
+        "name": "PPN_TS",
+        "type": "timestamp",
+        "nullable": false,
+        "metadata": {
+          "comment": "",
+          "confidentiality": "private"
+        }
+    },
+    {
+        "name": "CDE_A",
+        "type": "string",
+        "nullable": false,
+        "metadata": {
+          "comment": "",
+          "confidentiality": "private"
+        }
+    },
+    {
+        "name": "SRCE_CDE",
+        "type": "string",
+        "nullable": false,
+        "metadata": {
+          "comment": "",
+          "confidentiality": "private"
+        }
+    }
+  ]
+}
